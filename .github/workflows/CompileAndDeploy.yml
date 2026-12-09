@@ -17,30 +17,58 @@ env:
   
 jobs:
   build:
+
+    # Donner le droit d'écriture dans le repo au wf (pour créer une release)
+    permissions: 
+      contents: write 
+      
     runs-on: ubuntu-latest
+    
     steps:
-      - name: Getting the code
+    
+      # Accéder aux fichiers/dossier de mon repo
+      - name: Getting the code 
         uses: actions/checkout@v6.1.0
 
+      # Créer l'environnement .NET souhaité
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6.1.0
         with:  
           dotnet-version: ${{env.DOTNET_VERSION}}
 
+      # Installer les dépendances du projet (équivalent de npm)
       - name: Getting the dependencies
         run: dotnet restore
 
+      # Compiler la solution (pas besoin de restore car on le fait juste avant (préférable))
       - name: Compile
         run: dotnet build --no-restore
 
+      # Exécuter les tests unitaires définis dans la solution
       - name: Run tests
         run: dotnet test --no-build
 
+      # Publier la web app
       - name: Publish
         run: dotnet publish ${{env.PROJECT}} -c Release -o myapp --runtime win-x86
 
+      # Copier le résultat de la publication pour futur download (utile que déploiement future dans cloud par ex)
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7.0.2
         with: 
           path: ./myapp
           name: build
+
+      # Créer un zip de mon app
+      - name: Zip
+        run: zip -r myapp.zip ./myapp
+
+      # Créer le release dans le repo
+      - name: GH Release
+        uses: softprops/action-gh-release@v3.0.0
+        with :  
+          files: ./myapp.zip
+          body: "Our application"
+          tag_name: ${{github.ref_name}}
+
+          
