@@ -10,6 +10,7 @@ on:
       - "GithubActionsDemoApp/**"
       - "Tests/**"
       
+      
 env:
   DOTNET_VERSION: 8.0.x
 
