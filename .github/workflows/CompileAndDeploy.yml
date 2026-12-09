@@ -2,7 +2,14 @@ name: Compile and deploy
 
 on: 
   workflow_dispatch:
-
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/worlflows/CompileAndDeploy.yml"
+      - "GithubActionsDemoApp/**"
+      - "Tests/**"
+      
 env:
   DOTNET_VERSION: 8.0.x
 
