@@ -5,10 +5,10 @@ on:
   push:
     branches:
       - main
-    # paths:
-    #   - ".github/worlflows/CompileAndDeploy.yml"
-    #   - "GithubActionsDemoApp/**"
-    #   - "Tests/**"
+    paths:
+       - ".github/workflows/CompileAndDeploy.yml"
+       - "GithubActionsDemoApp/**"
+       - "Tests/**"
       
       
 env:
