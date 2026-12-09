@@ -3,8 +3,8 @@ name: Compile and deploy
 on: 
   workflow_dispatch:
   push:
-    # branches:
-    #   - main
+    branches:
+      - main
     # paths:
     #   - ".github/worlflows/CompileAndDeploy.yml"
     #   - "GithubActionsDemoApp/**"
